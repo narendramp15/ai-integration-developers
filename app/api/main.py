@@ -1,10 +1,10 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
-from app.bot.support_bot import SupportBot
+from app.agents.support_agent import SupportAgent
 
-app = FastAPI(title="AI Support Bot API")
+app = FastAPI(title="AI Customer Support API")
 
-bot = SupportBot()
+agent = SupportAgent()
 
 class ChatRequest(BaseModel):
     message: str
@@ -13,6 +13,6 @@ class ChatResponse(BaseModel):
     response: str
 
 @app.post("/chat", response_model=ChatResponse)
-async def chat(request: ChatRequest):
-    answer = await bot.respond(request.message)
-    return ChatResponse(response=answer)
+async def chat(req: ChatRequest):
+    result = await agent.handle(req.message)
+    return ChatResponse(response=result)

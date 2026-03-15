@@ -5,6 +5,7 @@ langchain
 langchain-openai
 langchain-community
 chromadb
-python-dotenv
 pydantic
+python-dotenv
+tiktoken
 pytest

@@ -4,5 +4,5 @@ from app.api.main import app
 client = TestClient(app)
 
 def test_chat():
-    response = client.post("/chat", json={"message": "Hello"})
-    assert response.status_code == 200
+    res = client.post("/chat", json={"message":"hello"})
+    assert res.status_code == 200

@@ -1,11 +1,13 @@
-# System Architecture
+# AI Support Bot Architecture
 
 User
  ↓
-FastAPI API
+Web UI
  ↓
-AI Agent (LangChain)
+FastAPI Backend
  ↓
-Tools
- ├─ Knowledge Base (Vector DB)
- └─ Order Lookup
+AI Agent
+
+Tools:
+- Knowledge Base (Vector DB / RAG)
+- Order Lookup Service

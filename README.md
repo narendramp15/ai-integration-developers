@@ -1,32 +1,41 @@
-# AI Integration for Developers – Example Project
+# AI Integration for Developers – Production AI Support Bot
 
-Production-style **AI Customer Support Bot** built with:
+A production-style AI customer support assistant using:
 
 - OpenAI API
 - LangChain
-- FastAPI
-- RAG (Retrieval-Augmented Generation)
-- Vector Database (Chroma)
+- RAG (Retrieval Augmented Generation)
+- Chroma Vector Database
+- FastAPI backend
+- Simple Chat UI
+- Docker deployment
 
 This repository accompanies the ebook **AI Integration for Developers**.
 
+---
+
 ## Features
 
-- Chat API using FastAPI
-- RAG pipeline for product documentation
-- Order lookup tool
-- Conversation memory
-- Modular architecture
+• AI customer support chatbot  
+• Document search using vector embeddings  
+• Order lookup tool  
+• REST API with FastAPI  
+• Modular agent architecture  
+• Production-ready project structure
+
+---
 
 ## Architecture
 
-User → FastAPI API → AI Agent → Tools
+User → Web UI → FastAPI → AI Agent
 
-Tools include:
-- Knowledge base search (vector DB)
-- Order lookup
+Agent Tools:
+- Knowledge Base Search (RAG)
+- Order Lookup Service
 
-## Installation
+---
+
+## Quick Start
 
 ```bash
 git clone https://github.com/yourname/ai-integration-developers.git
@@ -38,26 +47,42 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Create `.env` file:
+Create `.env` file
 
 ```
 OPENAI_API_KEY=your_api_key
 ```
 
-Run server:
+Run server
 
 ```
 uvicorn app.api.main:app --reload
 ```
 
-API endpoint:
+---
+
+## Docker
 
 ```
-POST /chat
+docker build -t ai-support-bot .
+docker run -p 8000:8000 ai-support-bot
+```
+
+---
+
+## API
+
+POST `/chat`
+
+Example:
+
+```json
 {
-  "message": "Where is my order ORD-001?"
+  "message": "Where is my order ORD-1001?"
 }
 ```
+
+---
 
 ## License
 
